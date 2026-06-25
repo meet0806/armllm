@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Models (large, never commit)
+models/
+*.gguf
+*.bin
+*.safetensors
+
+# Benchmark output
+benchmarks/results/*.json
+!benchmarks/results/.gitkeep
+
+# Local env / secrets
+.env
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

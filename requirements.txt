@@ -1,0 +1,15 @@
+# Web serving
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+
+# Inference (llama.cpp Python bindings).
+# On Arm (Azure Cobalt) rebuild with KleidiAI:
+#   CMAKE_ARGS="-DGGML_CPU_KLEIDIAI=ON" pip install --no-binary :all: llama-cpp-python
+llama-cpp-python==0.3.5
+
+# System metrics for benchmarking
+psutil==6.1.1
+
+# HTTP client (used by the agent tool-calling demo)
+httpx==0.28.1

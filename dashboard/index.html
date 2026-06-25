@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArmLLM — CPU-Only LLM Serving + Quantization Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">◢</span>
+      <div>
+        <h1>ArmLLM</h1>
+        <p class="tagline">CPU-Only LLM Serving + Quantization Dashboard · No GPU</p>
+      </div>
+    </div>
+    <div id="hwBadge" class="badge">loading…</div>
+  </header>
+
+  <main>
+    <section class="card span2">
+      <h2>Quantization Benchmark</h2>
+      <p class="muted">Compare F16 vs INT8 vs INT4 on throughput, latency, memory, and cost.</p>
+      <div class="controls">
+        <input id="benchPrompt" type="text" placeholder="Benchmark prompt (optional)" />
+        <label>tokens <input id="benchTokens" type="number" value="64" min="8" max="512" /></label>
+        <label>runs <input id="benchRuns" type="number" value="3" min="1" max="10" /></label>
+        <button id="runBench">Run benchmark</button>
+      </div>
+      <div id="summary" class="summary"></div>
+      <div class="charts">
+        <div class="chart-box"><canvas id="tpsChart"></canvas></div>
+        <div class="chart-box"><canvas id="memChart"></canvas></div>
+        <div class="chart-box"><canvas id="costChart"></canvas></div>
+        <div class="chart-box"><canvas id="ttftChart"></canvas></div>
+      </div>
+      <div id="benchTableWrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Chat</h2>
+      <p class="muted">OpenAI-compatible <code>/v1/chat/completions</code>.</p>
+      <div id="chatLog" class="log"></div>
+      <div class="row">
+        <input id="chatInput" type="text" placeholder="Ask something…" />
+        <button id="sendChat">Send</button>
+      </div>
+      <div id="chatMetrics" class="metrics"></div>
+    </section>
+
+    <section class="card">
+      <h2>Agent</h2>
+      <p class="muted">Tool-using agent (<code>calc</code>, <code>time</code>) on CPU.</p>
+      <div id="agentLog" class="log"></div>
+      <div class="row">
+        <input id="agentInput" type="text" placeholder="e.g. what is 24*7+3?" />
+        <button id="sendAgent">Run</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>ArmLLM · Track 2 Cloud AI · llama.cpp + KleidiAI on Arm</span>
+    <span id="mockNote"></span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
