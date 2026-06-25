@@ -61,14 +61,19 @@ F16/INT8/INT4 numbers (clearly labelled) so the whole UI is demoable instantly.
 > If a model is present it serves for real (without KleidiAI). The real Arm +
 > KleidiAI numbers come from the Azure Cobalt deployment.
 
-## Real inference on Arm (Azure Cobalt 100)
+## Real inference on Arm
 
-See **[docs/azure-cobalt-deploy.md](docs/azure-cobalt-deploy.md)** for the full guide:
+Pick whichever Arm machine you can get:
 
-1. Create an Arm64 Cobalt VM.
-2. `bash scripts/build_llama_cpp_arm.sh` — builds llama-cpp-python with KleidiAI.
-3. `bash scripts/prepare_models.sh <hf-model>` — makes F16/INT8/INT4 GGUFs.
-4. Set `.env`, then `uvicorn app.main:app --host 0.0.0.0 --port 8000`.
+- **AWS Graviton (free)** → **[docs/aws-graviton-deploy.md](docs/aws-graviton-deploy.md)**
+  — `t4g.small` is free through 2026; uses a tiny model that fits 2 GB RAM.
+- **Azure Cobalt 100** → **[docs/azure-cobalt-deploy.md](docs/azure-cobalt-deploy.md)**
+
+Common flow on the VM:
+
+1. `bash scripts/build_llama_cpp_arm.sh` — builds llama-cpp-python with KleidiAI.
+2. `bash scripts/prepare_models.sh [hf-model]` — makes F16/INT8/INT4 GGUFs.
+3. Set `.env`, then `uvicorn app.main:app --host 0.0.0.0 --port 8000`.
 
 ## Configuration (`.env`)
 

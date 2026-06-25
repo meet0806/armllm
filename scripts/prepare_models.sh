@@ -5,7 +5,10 @@
 # Requires the llama.cpp repo for the conversion + quantize tools.
 set -euo pipefail
 
-MODEL_REPO="${1:-meta-llama/Llama-3.2-3B-Instruct}"
+# Default is a tiny, ungated model that fits all 3 variants on a 2GB t4g.small.
+# Override with a bigger model on a larger instance, e.g.:
+#   bash scripts/prepare_models.sh meta-llama/Llama-3.2-3B-Instruct
+MODEL_REPO="${1:-Qwen/Qwen2.5-0.5B-Instruct}"
 MODELS_DIR="models"
 LLAMA_CPP_DIR="${LLAMA_CPP_DIR:-third_party/llama.cpp}"
 
